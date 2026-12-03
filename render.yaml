@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ml-pulse-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DB_PATH
+        value: runs.db
+      - key: STALE_THRESHOLD_SEC
+        value: "300"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: INGEST_API_KEY
+        sync: false
