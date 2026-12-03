@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+*.db
+*.db-wal
+*.db-shm
+node_modules/
+dist/
+.next/
+.vite/
+*.tsbuildinfo
