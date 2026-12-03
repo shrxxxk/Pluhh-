@@ -4,6 +4,7 @@ import json
 import os
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal, Optional
 
 import aiosqlite
@@ -12,10 +13,10 @@ from fastapi import Depends, FastAPI, Header, HTTPException, WebSocket, WebSocke
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 DB_PATH = os.getenv("DB_PATH", "runs.db")
-API_KEY = os.getenv("INGEST_API_KEY", "change-me-in-production")
+API_KEY = os.getenv("INGEST_API_KEY", "change-me-in-production").strip()
 STALE_THRESHOLD_SEC = int(os.getenv("STALE_THRESHOLD_SEC", "300"))
 CORS_ORIGINS_RAW = os.getenv("CORS_ORIGINS", "*")
 ALLOW_ORIGINS = [o.strip() for o in CORS_ORIGINS_RAW.split(",") if o.strip()] or ["*"]

@@ -25,7 +25,7 @@ class TrainingMonitor:
         self.run_name = run_name
         self.total_epochs = total_epochs
         self.platform = self._detect_platform()
-        self.api_key = api_key or self._load_secret("ML_PULSE_KEY")
+        self.api_key = (api_key or self._load_secret("ML_PULSE_KEY")).strip()
         self.heartbeat_interval = heartbeat_interval
 
         self._threads: list[threading.Thread] = []
